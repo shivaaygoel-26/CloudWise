@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CloudWise — Service-Model & Cost Advisor
 
-## Getting Started
+## 1. Project Overview
+- **Project Name:** CloudWise
+- **Name / Roll Number:** [Your Name] / [Your Roll Number]
+- **Problem Chosen:** Problem 2 — CloudWise
+- **Summary:** Cloud service-model advisor, cost comparator, and 24-hour elasticity simulator on ABES Cloud.
 
-First, run the development server:
+## 2. System Parameters
+All parameters live in `src/config/rateCard.ts`:
+- Target utilisation: `70%` per instance
+- Minimum instances: `1` at every hour
+- Scale-up delay: `1 hour`
+- Billing month: `720 hours` (30 days)
+- Formula: `ceil(rps / (capacity * targetUtilization))` (note: PDF page 1 prints `+`, implemented as `/` per capacity-planning math)
 
+## 3. Technical Architecture
+- **Frontend:** Next.js App Router (Vercel Hobby) — managed hosting
+- **Backend API:** Next.js Route Handlers (`/health`, `/api/estimate`, `/api/scenarios`) as serverless functions on Vercel
+- **Database:** Neon Postgres / Supabase Postgres (`DATABASE_URL`) — local `.data/scenarios.json` fallback only for offline dev
+- **Object Storage:** Not required
+
+## 4. Proof of Zero Cost
+- Vercel Hobby free tier
+- Neon Postgres / Supabase Postgres free tier
+- GitHub public repository (free)
+- No credit/debit card entered; no paid plan started.
+
+## 5. Scaling to 800 Users
+If 800 students hit CloudWise concurrently, cold starts on serverless Postgres (`Neon`) or connection spikes are the first bottleneck. Vercel automatically scales serverless function instances horizontally, while Postgres connection pooling handles concurrent scenario reads/writes without losing state.
+
+## 6. Setup and API
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Environment variables (`.env.example`):
+- `DATABASE_URL`
+- `COMMIT_SHA`
+- `ROLL_NO`
+- `HF_API_TOKEN`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Endpoints:
+- `GET /health`
+- `POST /api/estimate`
+- `GET /api/scenarios`
+- `POST /api/scenarios`
+- `GET /api/scenarios/[id]`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 7. Important Links
+- Live Demo: `[Add Vercel URL]`
+- Health Check: `[Add Vercel URL]/health`
+- GitHub Repo: `[Add GitHub URL]`
+- Demo Video: `[Add Unlisted YouTube/Drive URL]`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 8. Declaration
+This is my individual work completed within the 48-hour hackathon window, and I can explain every file. AI tools used: [list tools used and purpose].
